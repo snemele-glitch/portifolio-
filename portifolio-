@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nemele Silva | Contabilidade & Automação</title>
+  <style>
+    :root {
+      --primary: #2D1E3E;
+      --secondary: #8E7DBE;
+      --accent: #D8CFF0;
+      --bg: #F9F8FC;
+      --text: #33303B;
+      --white: #FFFFFF;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, #463161 100%);
+      color: var(--white);
+      padding: 4.5rem 1.5rem;
+      text-align: center;
+    }
+    header .badge {
+      display: inline-block;
+      background: rgba(216, 207, 240, 0.15);
+      color: var(--accent);
+      padding: 0.35rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(216, 207, 240, 0.3);
+    }
+    header h1 { font-size: 2.6rem; margin-bottom: 0.6rem; letter-spacing: -0.5px; }
+    header p { color: var(--accent); font-size: 1.1rem; max-width: 680px; margin: 0 auto 2rem; }
+
+    .btn-group { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.8rem; }
+    .btn {
+      display: inline-block;
+      background-color: var(--secondary);
+      color: var(--white);
+      padding: 0.8rem 1.6rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .btn:hover { background-color: #7765ab; transform: translateY(-2px); }
+    .btn-outline { background: transparent; border: 1.5px solid var(--accent); color: var(--accent); }
+    .btn-outline:hover { background: rgba(216, 207, 240, 0.1); }
+
+    .container { max-width: 1000px; margin: 0 auto; padding: 3.5rem 1.5rem; }
+    h2 {
+      color: var(--primary);
+      font-size: 1.6rem;
+      margin-bottom: 1.8rem;
+      border-left: 4px solid var(--secondary);
+      padding-left: 0.9rem;
+    }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; }
+    .card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 1.8rem;
+      box-shadow: 0 4px 16px rgba(45, 30, 62, 0.06);
+      border-top: 4px solid var(--secondary);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card h3 { color: var(--primary); margin-bottom: 0.7rem; font-size: 1.2rem; }
+    .card p { font-size: 0.95rem; color: #4a4654; }
+    .tags { margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .tag {
+      background: var(--accent);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 5px;
+    }
+
+    .highlights {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-top: 3rem;
+      box-shadow: 0 4px 16px rgba(45, 30, 62, 0.05);
+      border: 1px solid #ebe6f5;
+    }
+    .highlights ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .highlights li { padding-left: 1.4rem; position: relative; font-size: 0.95rem; }
+    .highlights li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--secondary);
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: #6c667a;
+      font-size: 0.9rem;
+      border-top: 1px solid #e6e1f0;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="badge">CRC MG-124996/0 • Contabilidade & Tecnologia</span>
+    <h1>Nemele Silva</h1>
+    <p>Analista Contábil Pleno • Pós-graduanda em Reforma Tributária • Automação de Rotinas Financeiras e Fiscais com Python & IA</p>
+    <div class="btn-group">
+      <a href="https://nemy-gerador-curriculo.vercel.app/" target="_blank" class="btn">Acessar Currículo Interativo</a>
+      <a href="https://github.com/snemele-glitch" target="_blank" class="btn btn-outline">Perfil no GitHub</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <h2>Projetos & Soluções Desenvolvidas</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <h3>Conciliador Financeiro & Fiscal</h3>
+          <p>Ferramenta web desenvolvida para cruzamento automatizado entre extratos bancários, razão contábil, EFD-Reinf e DCTFWeb, garantindo integridade no fechamento mensal.</p>
+        </div>
+        <div class="tags">
+          <span class="tag">HTML/JS</span>
+          <span class="tag">Auditoria Contábil</span>
+          <span class="tag">DCTFWeb / Reinf</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Automação Contábil em Python</h3>
+          <p>Scripts em Python para leitura em lote de relatórios financeiros, tratamento de planilhas e padronização de lançamentos contábeis de alto volume.</p>
+        </div>
+        <div class="tags">
+          <span class="tag">Python</span>
+          <span class="tag">RPA</span>
+          <span class="tag">Produtividade</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Guias Técnicos: Reforma Tributária</h3>
+          <p>Informativos e estudos aplicados sobre a transição para IBS/CBS, mudanças na estrutura da DRE (IFRS 18 / CPC 51) e tributação de lucros e dividendos.</p>
+        </div>
+        <div class="tags">
+          <span class="tag">Reforma Tributária</span>
+          <span class="tag">IFRS 18</span>
+          <span class="tag">Planejamento</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlights">
+      <h2>Competências Técnicas em Destaque</h2>
+      <ul>
+        <li>Fechamento contábil completo (Simples Nacional, Lucro Presumido e Lucro Real)</li>
+        <li>Gestão de carteiras de alto volume (3 mil a 10 mil lançamentos/mês)</li>
+        <li>Contabilização de variação cambial (Bacen / Hedge) e controle societário</li>
+        <li>Entrega e auditoria de ECD, ECF, DEFIS, EFD-Reinf e DCTFWeb</li>
+        <li>Domínio de Excel Avançado, Domínio ERP e QuickBooks</li>
+        <li>Desenvolvimento de automações e análise de dados com Python e IA</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    Nemele Silva • Analista Contábil & Especialista em Automação Contábil
+  </footer>
+
+</body>
+</html>
