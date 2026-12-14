@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nemele Silva | Contabilidade & Automação</title>
+  <title>Nemele Silva | Contabilidade, Tributário & Python</title>
   <style>
     :root {
       --primary: #2D1E3E;
@@ -20,7 +20,7 @@
     header {
       background: linear-gradient(135deg, var(--primary) 0%, #463161 100%);
       color: var(--white);
-      padding: 4.5rem 1.5rem;
+      padding: 4.5rem 1.5rem 5.5rem;
       text-align: center;
     }
     header .badge {
@@ -39,10 +39,12 @@
 
     .btn-group { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.8rem; }
     .btn {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
       background-color: var(--secondary);
       color: var(--white);
-      padding: 0.8rem 1.6rem;
+      padding: 0.8rem 1.5rem;
       border-radius: 8px;
       text-decoration: none;
       font-weight: 600;
@@ -50,7 +52,42 @@
     }
     .btn:hover { background-color: #7765ab; transform: translateY(-2px); }
     .btn-outline { background: transparent; border: 1.5px solid var(--accent); color: var(--accent); }
-    .btn-outline:hover { background: rgba(216, 207, 240, 0.1); }
+    .btn-outline:hover { background: rgba(216, 207, 240, 0.12); }
+
+    /* Barra de Pilares com Símbolos */
+    .pillars-wrapper {
+      max-width: 960px;
+      margin: -2.8rem auto 0;
+      padding: 0 1.5rem;
+    }
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.2rem;
+    }
+    .pillar-box {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: 0 6px 20px rgba(45, 30, 62, 0.08);
+      border: 1px solid #ebe6f5;
+    }
+    .icon-circle {
+      width: 50px;
+      height: 50px;
+      min-width: 50px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pillar-box h3 { color: var(--primary); font-size: 1.05rem; margin-bottom: 0.15rem; }
+    .pillar-box span { font-size: 0.85rem; color: #5f5a6b; }
 
     .container { max-width: 1000px; margin: 0 auto; padding: 3.5rem 1.5rem; }
     h2 {
@@ -59,6 +96,75 @@
       margin-bottom: 1.8rem;
       border-left: 4px solid var(--secondary);
       padding-left: 0.9rem;
+    }
+
+    /* Seção de Carteiras de Clientes (Antes vs. Atual) */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+    .portfolio-card {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 1.8rem;
+      box-shadow: 0 4px 16px rgba(45, 30, 62, 0.06);
+      border: 1px solid #ebe6f5;
+      position: relative;
+    }
+    .portfolio-card.featured {
+      border: 2px solid var(--secondary);
+      background: linear-gradient(to bottom right, #ffffff, #f7f4fc);
+    }
+    .period-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 0.25rem 0.7rem;
+      border-radius: 20px;
+      margin-bottom: 0.8rem;
+      background: var(--accent);
+      color: var(--primary);
+    }
+    .portfolio-card.featured .period-tag {
+      background: var(--primary);
+      color: var(--white);
+    }
+    .portfolio-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+      margin-bottom: 0.3rem;
+    }
+    .portfolio-subtitle {
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: 0.9rem;
+      font-size: 0.98rem;
+    }
+    .portfolio-list {
+      list-style: none;
+      margin-top: 0.8rem;
+      border-top: 1px solid #ebe6f5;
+      padding-top: 0.8rem;
+    }
+    .portfolio-list li {
+      font-size: 0.92rem;
+      color: #4a4654;
+      margin-bottom: 0.45rem;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+    .portfolio-list li::before {
+      content: "•";
+      color: var(--secondary);
+      font-weight: bold;
+      position: absolute;
+      left: 0;
     }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; }
@@ -72,7 +178,18 @@
       flex-direction: column;
       justify-content: space-between;
     }
-    .card h3 { color: var(--primary); margin-bottom: 0.7rem; font-size: 1.2rem; }
+    .card-header { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.8rem; }
+    .card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: #f3effa;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card h3 { color: var(--primary); font-size: 1.15rem; }
     .card p { font-size: 0.95rem; color: #4a4654; }
     .tags { margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.45rem; }
     .tag {
@@ -92,7 +209,7 @@
       box-shadow: 0 4px 16px rgba(45, 30, 62, 0.05);
       border: 1px solid #ebe6f5;
     }
-    .highlights ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .highlights ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
     .highlights li { padding-left: 1.4rem; position: relative; font-size: 0.95rem; }
     .highlights li::before {
       content: "✓";
@@ -115,33 +232,111 @@
 <body>
 
   <header>
-    <span class="badge">CRC MG-124996/0 • Contabilidade & Tecnologia</span>
+    <span class="badge">CRC MG-124996/0 • Contabilidade, Impostos & Python</span>
     <h1>Nemele Silva</h1>
     <p>Analista Contábil Pleno • Pós-graduanda em Reforma Tributária • Automação de Rotinas Financeiras e Fiscais com Python & IA</p>
     <div class="btn-group">
-      <a href="https://nemy-gerador-curriculo.vercel.app/" target="_blank" class="btn">Acessar Currículo Interativo</a>
-      <a href="https://github.com/snemele-glitch" target="_blank" class="btn btn-outline">Perfil no GitHub</a>
+      <a href="https://nemy-gerador-curriculo.vercel.app/" target="_blank" class="btn">Currículo Interativo</a>
+      <a href="https://www.linkedin.com/in/nemele-s-4a6880149" target="_blank" class="btn btn-outline">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/snemele-glitch" target="_blank" class="btn btn-outline">GitHub</a>
     </div>
   </header>
 
+  <!-- 3 Pilares Principais com Ícones na Tela -->
+  <div class="pillars-wrapper">
+    <div class="pillars">
+      <div class="pillar-box">
+        <div class="icon-circle">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><path d="M3 20h18"/></svg>
+        </div>
+        <div>
+          <h3>Contabilidade</h3>
+          <span>Balanço, DRE e Fechamento</span>
+        </div>
+      </div>
+
+      <div class="pillar-box">
+        <div class="icon-circle">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="9"/><circle cx="9.5" cy="9.5" r="1"/><circle cx="14.5" cy="14.5" r="1"/></svg>
+        </div>
+        <div>
+          <h3>Impostos & Tributário</h3>
+          <span>Reforma Tributária & Obrigações</span>
+        </div>
+      </div>
+
+      <div class="pillar-box">
+        <div class="icon-circle">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
+        </div>
+        <div>
+          <h3>Python & IA</h3>
+          <span>Automação & Análise de Dados</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="container">
+    <!-- Nova Seção: Experiência em Gestão de Carteiras -->
+    <h2>Gestão de Carteiras & Volume Operacional</h2>
+    <div class="portfolio-grid">
+      <div class="portfolio-card">
+        <span class="period-tag">Experiência Anterior • Alta Escala</span>
+        <div class="portfolio-number">100 a 300 Empresas</div>
+        <div class="portfolio-subtitle">Atendimento Ágil & Padronização de Rotinas</div>
+        <p style="font-size: 0.93rem; color: #4a4654;">Atuação focada em alto giro operacional, organização de cronogramas e entregas recorrentes em escala.</p>
+        <ul class="portfolio-list">
+          <li>Fechamento contábil e fiscal de empresas de menor porte</li>
+          <li>Conciliações bancárias em lote e automação de processos</li>
+          <li>Cumprimento rigoroso de prazos mensais e obrigações acessórias</li>
+        </ul>
+      </div>
+
+      <div class="portfolio-card featured">
+        <span class="period-tag">Experiência Atual • Alta Complexidade</span>
+        <div class="portfolio-number">70 Empresas</div>
+        <div class="portfolio-subtitle">60 Simples Nacional • 7 Lucro Presumido • 3 Lucro Real</div>
+        <p style="font-size: 0.93rem; color: #4a4654;">Carteira de alta densidade técnica, exigindo controle societário detalhado e auditoria cruzada.</p>
+        <ul class="portfolio-list">
+          <li>Operações com volume de <strong>3.000 a 10.000 lançamentos mensais</strong></li>
+          <li>Sociedades de advogados com cerca de <strong>200 sócios e acionistas</strong></li>
+          <li>Controle de alterações de atas, capital social e distribuição de lucros</li>
+          <li>Cruzamento integrado entre Extrato Bancário, EFD-Reinf e DCTFWeb</li>
+        </ul>
+      </div>
+    </div>
+
     <h2>Projetos & Soluções Desenvolvidas</h2>
     <div class="grid">
       <div class="card">
         <div>
-          <h3>Conciliador Financeiro & Fiscal</h3>
+          <div class="card-header">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <h3>Conciliador Financeiro & Fiscal</h3>
+          </div>
           <p>Ferramenta web desenvolvida para cruzamento automatizado entre extratos bancários, razão contábil, EFD-Reinf e DCTFWeb, garantindo integridade no fechamento mensal.</p>
         </div>
         <div class="tags">
-          <span class="tag">HTML/JS</span>
-          <span class="tag">Auditoria Contábil</span>
+          <span class="tag">Contabilidade</span>
+          <span class="tag">Auditoria Fiscal</span>
           <span class="tag">DCTFWeb / Reinf</span>
         </div>
       </div>
 
       <div class="card">
         <div>
-          <h3>Automação Contábil em Python</h3>
+          <div class="card-header">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3>Automação Contábil em Python</h3>
+          </div>
           <p>Scripts em Python para leitura em lote de relatórios financeiros, tratamento de planilhas e padronização de lançamentos contábeis de alto volume.</p>
         </div>
         <div class="tags">
@@ -153,13 +348,18 @@
 
       <div class="card">
         <div>
-          <h3>Guias Técnicos: Reforma Tributária</h3>
+          <div class="card-header">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="9" y1="15" x2="15" y2="9"/></svg>
+            </div>
+            <h3>Guias Técnicos: Reforma Tributária</h3>
+          </div>
           <p>Informativos e estudos aplicados sobre a transição para IBS/CBS, mudanças na estrutura da DRE (IFRS 18 / CPC 51) e tributação de lucros e dividendos.</p>
         </div>
         <div class="tags">
+          <span class="tag">Impostos</span>
           <span class="tag">Reforma Tributária</span>
           <span class="tag">IFRS 18</span>
-          <span class="tag">Planejamento</span>
         </div>
       </div>
     </div>
@@ -178,7 +378,7 @@
   </div>
 
   <footer>
-    Nemele Silva • Analista Contábil & Especialista em Automação Contábil
+    Nemele Silva • CRC MG-124996/0 • Contabilidade, Impostos & Automação com Python
   </footer>
 
 </body>
