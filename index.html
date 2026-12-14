@@ -51,6 +51,11 @@
       transition: 0.2s;
     }
     .btn:hover { background-color: #7765ab; transform: translateY(-2px); }
+    .btn-linkedin {
+      background-color: #D8CFF0;
+      color: #2D1E3E;
+    }
+    .btn-linkedin:hover { background-color: #ffffff; transform: translateY(-2px); }
     .btn-outline { background: transparent; border: 1.5px solid var(--accent); color: var(--accent); }
     .btn-outline:hover { background: rgba(216, 207, 240, 0.12); }
 
@@ -219,6 +224,19 @@
       font-weight: bold;
     }
 
+    /* Faixa de Conexão LinkedIn no Rodapé */
+    .connect-box {
+      background: linear-gradient(135deg, var(--primary) 0%, #463161 100%);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 2.5rem 2rem;
+      margin-top: 3rem;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(45, 30, 62, 0.12);
+    }
+    .connect-box h3 { font-size: 1.5rem; margin-bottom: 0.6rem; }
+    .connect-box p { color: var(--accent); max-width: 560px; margin: 0 auto 1.5rem; font-size: 0.98rem; }
+
     footer {
       text-align: center;
       padding: 2.5rem 1rem;
@@ -236,12 +254,12 @@
     <h1>Nemele Silva</h1>
     <p>Analista Contábil Pleno • Pós-graduanda em Reforma Tributária • Automação de Rotinas Financeiras e Fiscais com Python & IA</p>
     <div class="btn-group">
-      <a href="https://nemy-gerador-curriculo.vercel.app/" target="_blank" class="btn">Currículo Interativo</a>
-      <a href="https://www.linkedin.com/in/nemele-s-4a6880149" target="_blank" class="btn btn-outline">
+      <a href="https://nemy-gerador-curriculo.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn">Currículo Interativo</a>
+      <a href="https://www.linkedin.com/in/nemele-s-4a6880149" target="_blank" rel="noopener noreferrer" class="btn btn-linkedin">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-        LinkedIn
+        Conectar no LinkedIn
       </a>
-      <a href="https://github.com/snemele-glitch" target="_blank" class="btn btn-outline">GitHub</a>
+      <a href="https://github.com/snemele-glitch" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub</a>
     </div>
   </header>
 
@@ -281,7 +299,6 @@
   </div>
 
   <div class="container">
-    <!-- Nova Seção: Experiência em Gestão de Carteiras -->
     <h2>Gestão de Carteiras & Volume Operacional</h2>
     <div class="portfolio-grid">
       <div class="portfolio-card">
@@ -374,6 +391,19 @@
         <li>Domínio de Excel Avançado, Domínio ERP e QuickBooks</li>
         <li>Desenvolvimento de automações e análise de dados com Python e IA</li>
       </ul>
+    </div>
+
+    <!-- Chamada Direta para o LinkedIn -->
+    <div class="connect-box">
+      <h3>Vamos conversar sobre oportunidades e projetos?</h3>
+      <p>Acesse meu perfil completo no LinkedIn para acompanhar minhas publicações sobre Reforma Tributária, rotina contábil e automação, ou entre em contato direto.</p>
+      <div class="btn-group">
+        <a href="https://www.linkedin.com/in/nemele-s-4a6880149" target="_blank" rel="noopener noreferrer" class="btn btn-linkedin">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          Acessar Perfil no LinkedIn
+        </a>
+        <a href="https://nemy-gerador-curriculo.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Ver Currículo Completo</a>
+      </div>
     </div>
   </div>
 
